@@ -68,10 +68,10 @@ airtable_use_field_ids: true
    - Field type emojis go at the START of field names
    - Status emojis can stack: `👷🤖 Sales Commission`
 
-3. **Handle formula fields (API LIMITATION):**
-   The Airtable API cannot create formula, rollup, or lookup fields directly.
+3. **Handle formula, rollup and lookup fields:**
+   If your tools include Airtable's official MCP server, create them directly with `create_field` (types `formula`, `rollup`, `multipleLookupValues`, `count`). See [Check your tools first](reference/mcp-patterns.md#check-your-tools-first).
 
-   **Workaround:**
+   **Workaround when no tool can create them:**
    - Create as Single Line Text field
    - Prefix with `🔧` marker in the name
    - Put the formula in the field DESCRIPTION
@@ -126,9 +126,9 @@ airtable_use_field_ids: true
 
 ### Setting Up Automations
 
-**API LIMITATION:** Automations cannot be created via API or MCP.
+**With Airtable's official MCP server:** call `get_create_automation_instructions`, then `create_automation`. It saves a draft that is off. Tell the user to review it in Airtable and turn it on.
 
-**Workaround - Generate:**
+**Without a tool that creates automations, generate:**
 1. ASCII diagram showing the automation flow
 2. Step-by-step click-by-click instructions
 
@@ -185,7 +185,7 @@ SETUP STEPS:
 **Key limitations:**
 - Rate limit: 5 requests/second
 - Batch operations: Max 10 records per call
-- Cannot create: Bases, automations, formula/rollup/lookup fields
+- What you can create depends on the server you have. Airtable's official MCP server can create bases, automations, interfaces and formula, rollup and lookup fields. The community server bundled with this plugin may not. Read your tool list before you tell a user something is impossible.
 
 ### Personal Access Token Setup
 
@@ -224,13 +224,13 @@ If `airtable_use_field_ids: true`, after creating fields:
 
 ## Common Gotchas
 
-1. **Base ID required first** - Can't create bases via API. User must create base in Airtable UI and provide the base ID (starts with `app`).
+1. **Base ID required first** - Every call needs the base ID (starts with `app`). Find it with `search_bases` or `list_bases`, create a base if your tools include `create_base`, or ask the user for it.
 
 2. **Field names are case-sensitive** - `Status` and `status` are different fields. Use field IDs to avoid this.
 
 3. **Linked records need the linked table to exist first** - Create tables in dependency order.
 
-4. **Formula fields can't be created via API** - Use the workaround pattern above.
+4. **Formula fields need the right tool** - Create them directly when your tools allow it. Otherwise use the workaround pattern above.
 
 5. **Single Select options must be predefined** - Include all options when creating the field.
 
@@ -240,7 +240,7 @@ If `airtable_use_field_ids: true`, after creating fields:
 
 8. **Count, Lookup, and Rollup fields support conditional filtering** - All three field types have a "Only include linked records that meet certain conditions" toggle in the UI with a full condition builder. Use this for filtered counting instead of binary formula + SUM rollup workarounds. **The API does NOT expose these filter conditions** — don't assume they're absent.
 
-9. **Cannot delete fields or tables via API** - No delete capability exists. Never offer to delete fields — always tell the user which fields to remove in the Airtable UI instead.
+9. **Deleting** - No tool deletes a field, so tell the user which fields to remove in the Airtable UI. Airtable's official MCP server has `delete_table`, which removes every record in the table. Use it only when the user asked for that table to be deleted.
 
 ## Dynamic Documentation
 

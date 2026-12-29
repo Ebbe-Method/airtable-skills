@@ -3,7 +3,7 @@
 > Turn Claude into an Airtable expert — schema design, scripting, automations, interfaces, and API integrations.
 
 [![Claude Code Plugin](https://img.shields.io/badge/Claude_Code-Plugin-6366f1)](https://claude.ai/code)
-[![Version](https://img.shields.io/badge/version-1.6.0-blue)](https://github.com/robweidner/airtable-skills/releases)
+[![Version](https://img.shields.io/badge/version-1.7.0-blue)](https://github.com/robweidner/airtable-skills/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 ## What's Included
@@ -136,7 +136,7 @@ airtable_use_field_ids: true
 
 The Airtable API has known limitations. This skill handles them automatically:
 
-| Can't Create via API | Workaround |
+| If your tools cannot create it | Fallback |
 |---------------------|------------|
 | **Bases** | User creates manually, provides base ID |
 | **Formula fields** | Creates as text with 🔧 marker, formula in description |

@@ -2,11 +2,11 @@
 
 Guide to setting up Airtable automations, including ASCII diagram templates.
 
-## Important Limitation
+## Create It or Describe It
 
-**Automations cannot be created via API or MCP.** They must be set up manually in the Airtable UI.
+Look for `create_automation` in your tools. Airtable's official MCP server has it. Call `get_create_automation_instructions` first, then create the automation. It is saved as a draft that is off, and the user turns it on in Airtable after a review.
 
-This skill provides:
+Without that tool, the user sets the automation up in the Airtable UI. For that case this skill provides:
 1. ASCII diagrams showing the automation flow
 2. Step-by-step setup instructions
 3. Script templates for script blocks

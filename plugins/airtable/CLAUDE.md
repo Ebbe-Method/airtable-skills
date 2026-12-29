@@ -53,14 +53,14 @@ Field names can change, but field IDs are permanent. When `airtable_use_field_id
 
 ## Key Limitations
 
-These cannot be done via API/MCP:
-- Create bases (user must create manually, provide base ID)
-- Create automations (skill generates ASCII diagrams instead)
-- Create formula/rollup/lookup fields (workaround: create as text with marker)
+These depend on which Airtable tools the agent has. Airtable's official MCP server can do all three. With the bundled community server or the REST API, the skill falls back:
+- Create bases (fallback: the user creates it and provides the base ID)
+- Create automations (fallback: ASCII diagrams and setup steps)
+- Create formula/rollup/lookup fields (fallback: create as text with marker)
 
 ## Formula Field Workaround
 
-When creating formula fields, the skill:
+When no tool can create formula fields, the skill:
 1. Creates as Single Line Text with 🔧 prefix
 2. Puts formula in field description
 3. Outputs checklist of fields needing manual conversion

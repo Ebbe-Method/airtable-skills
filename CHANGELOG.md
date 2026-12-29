@@ -2,6 +2,14 @@
 
 All notable changes to the Airtable Skills plugin.
 
+## [1.7.0] - 2026-12-29
+
+### Changed
+
+- **Outdated limits corrected** — The skills told agents that bases, automations and formula, rollup and lookup fields could not be created. Airtable's official MCP server can create them. The skills now check the tool list first and keep the old workarounds as a fallback.
+- **MCP reference** — Explains how to tell Airtable's official server from the bundled community server.
+- **One instruction file** — `AGENTS.md` is now a symlink to `CLAUDE.md`.
+
 ## [1.6.0] - 2026-02-24
 
 ### Added

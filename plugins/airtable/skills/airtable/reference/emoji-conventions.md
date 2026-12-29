@@ -101,7 +101,7 @@ When multiple emojis apply, **stack them** with status/purpose first, then type.
 
 The 🔧 emoji is special - it indicates a field that was created as a placeholder and needs manual conversion.
 
-**Why?** Airtable's API cannot create formula, rollup, or lookup fields. The workaround is:
+**Why?** Some tools cannot create formula, rollup, or lookup fields. If yours can, create them directly. If not, the workaround is:
 1. Create as Single Line Text
 2. Mark with 🔧
 3. Put the formula/config in the field description

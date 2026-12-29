@@ -50,12 +50,12 @@ This toggle enables a full condition builder (field + operator + value) with AND
 
 **This eliminates the need for workarounds** like "binary formula + SUM rollup" patterns for filtered counting. Use Count fields with conditions directly instead.
 
-## Fields That Cannot Be Created via API
+## Fields Some Tools Cannot Create
 
-These fields require manual creation or the workaround pattern:
+Airtable's official MCP server creates formula, rollup, lookup and count fields directly with `create_field`. The limitations below apply when you only have the REST API or a server without that support. Then use manual creation or the workaround pattern:
 
 ### Formula Fields
-**Limitation:** API cannot create formula fields.
+**Limitation:** Not every tool can create formula fields.
 
 **Workaround:**
 1. Create as `singleLineText` field
@@ -72,7 +72,7 @@ These fields require manual creation or the workaround pattern:
 ```
 
 ### Rollup Fields
-**Limitation:** API cannot create rollup fields.
+**Limitation:** Not every tool can create rollup fields.
 
 **Workaround:** Same as formula - create as text, document the rollup configuration in description.
 
@@ -85,7 +85,7 @@ These fields require manual creation or the workaround pattern:
 ```
 
 ### Lookup Fields
-**Limitation:** API cannot create lookup fields.
+**Limitation:** Not every tool can create lookup fields.
 
 **Workaround:** Same pattern - create as text with lookup config in description.
 
@@ -357,7 +357,7 @@ Button actions are limited via API - typically configured in UI.
 
 ## Fields That Cannot Be Deleted via API
 
-**The Airtable API and MCP have no delete field or delete table capability.** Fields and tables can only be deleted in the Airtable UI.
+**No API or MCP tool deletes a field.** Fields can only be deleted in the Airtable UI. Airtable's official MCP server can delete a whole table with `delete_table`; use it only when the user asked for that.
 
 **Never offer or propose to delete fields via API.** When fields need to be removed, provide the user with a list of field names and IDs to delete manually in the UI.
 

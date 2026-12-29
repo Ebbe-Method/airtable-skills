@@ -2,6 +2,17 @@
 
 Reference for using the Airtable MCP (Model Context Protocol) tools when available.
 
+## Check your tools first
+
+Two different servers are both called "Airtable MCP", and they can do different things. Read your tool list before you say what is possible.
+
+| If you see | You have | It can also |
+|---|---|---|
+| `create_automation`, `create_interface`, `create_base` | Airtable's official MCP server | Create bases, automations (as drafts), interfaces, views, and formula, rollup, lookup and count fields. Delete tables. |
+| `create_record`, `create_table`, but none of the above | The community `airtable-mcp-server` bundled with this plugin | Read and write records, and create tables and basic fields |
+
+Tool names below are from the community server. The official server's names differ, for example `list_tables_for_base` and `create_records_for_table`, so use the names and schemas in your own list.
+
 ## When to Use MCP vs REST API
 
 | Use MCP when... | Use REST API when... |
