@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Instructions for every coding agent in this repository. `AGENTS.md` is a symlink to this file, so edit only this one.
 
 ## What This Is
 
@@ -17,6 +17,9 @@ jq -e . plugins/airtable/.mcp.json
 
 # Full plugin validation (requires Claude Code CLI)
 claude plugin validate .
+
+# Try the plugin without installing it
+claude --plugin-dir ./plugins/airtable
 ```
 
 ## Repository Layout
@@ -68,12 +71,15 @@ Each `SKILL.md` uses YAML frontmatter with `name`, `description`, and optionally
 ### Commit Messages
 Format: `<type>: <description>` (e.g., `docs:`, `fix:`, `feat:`, `chore:`)
 
-## Airtable API Limitations Encoded in Skills
+## Airtable Limitations Encoded in Skills
 
-These constraints are baked into skill instructions and workarounds — don't break them:
-- **Bases**: Cannot create via API (user provides `appXXX` ID)
-- **Automations**: Cannot create via API (skills generate ASCII diagrams + setup steps)
-- **Formula/Rollup/Lookup fields**: Cannot create directly (workaround: create as text with `[convert]` marker, put formula in description, output manual conversion checklist)
+What an agent can do depends on its Airtable tools, so the skills check the tool list first and keep a fallback. Keep both paths when you edit:
+- **Bases**: `create_base`, or the user creates it and gives the `appXXX` ID
+- **Automations**: `create_automation` saves a draft, or the skill generates ASCII diagrams and setup steps
+- **Formula/Rollup/Lookup fields**: `create_field`, or create as text with the 🔧 marker, put the formula in the description, and output a manual conversion checklist
+- **Deleting fields**: no tool does this, so the user does it in the UI
+
+Airtable adds tools often. Recheck these against Airtable's official MCP server before each release.
 
 ## User Preferences System
 
